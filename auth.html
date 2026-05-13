@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تسجيل الدخول | Strong player</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="auth-body">
+
+  <!-- Top bar -->
+  <header class="auth-topbar">
+    <a href="index.html" class="btn btn-outline">⬅ رجوع</a>
+    <div class="brand">
+      <span class="brand-badge">🎮</span>
+      <div class="brand-text">
+        <div class="brand-title">Strong player</div>
+        <div class="brand-sub">تسجيل / إنشاء حساب</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Card -->
+  <main class="auth-wrap">
+    <section class="auth-card glass-card">
+      <div class="auth-tabs">
+        <button id="tabLogin" class="tab active" type="button">تسجيل دخول</button>
+        <button id="tabSignup" class="tab" type="button">إنشاء حساب</button>
+      </div>
+
+      <div class="auth-note" id="authMsg"></div>
+
+      <!-- LOGIN -->
+      <form id="loginForm" class="auth-form">
+        <label class="label" for="loginIdentifier">  البريد الإلكتروني</label>
+        <input
+          id="loginIdentifier"
+          type="text"
+          placeholder="مثال name@email.com"
+          autocomplete="username"
+          required
+        />
+
+        <label class="label" for="loginPassword">كلمة المرور</label>
+        <input
+          id="loginPassword"
+          type="password"
+          placeholder="••••••••"
+          autocomplete="current-password"
+          required
+        />
+
+        <button class="btn btn-primary full" type="submit">دخول</button>
+      </form>
+
+      <!-- SIGNUP -->
+      <form id="signupForm" class="auth-form hidden">
+        <label class="label" for="signupUsername">اسم المستخدم</label>
+        <input
+          id="signupUsername"
+          type="text"
+          placeholder="مثال: fawaz"
+          autocomplete="username"
+          required
+        />
+
+        <label class="label" for="signupEmail">البريد الإلكتروني</label>
+        <input
+          id="signupEmail"
+          type="email"
+          placeholder="name@email.com"
+          autocomplete="email"
+          required
+        />
+
+        <label class="label" for="signupPassword">كلمة المرور (6+)</label>
+        <input
+          id="signupPassword"
+          type="password"
+          placeholder="••••••••"
+          minlength="6"
+          autocomplete="new-password"
+          required
+        />
+
+        <button class="btn btn-primary full" type="submit">تسجيل</button>
+
+        <p class="hint">بعد التسجيل راح يتم إنشاء حسابك وربط اسم المستخدم تلقائياً.</p>
+      </form>
+
+      <div class="auth-footer">
+        <button id="logoutBtn" class="btn btn-outline full" type="button" style="display:none;">تسجيل خروج</button>
+      </div>
+    </section>
+
+    <section class="auth-side">
+      <div class="glass-card side-card">
+        <h2>ليش نسجل؟ 🔥</h2>
+        <ul>
+          <li>تضيف مواضيع وتشارك بالنقاش</li>
+          <li>الأدمن يضيف أخبار وبطولات</li>
+          <li>ملف شخصي (اسم مستخدم + رتبة)</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

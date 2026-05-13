@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إضافة خبر | Strong player</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <span>📰</span>
+      <h2>Strong player</h2>
+    </div>
+
+    <nav class="nav-links">
+      <a href="index.html" class="active">الرئيسية</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="index.html" class="btn-outline">رجوع</a>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <main class="container" style="max-width:750px;margin:40px auto;padding:0 16px;">
+
+    <div class="card glass-card" style="padding:22px;">
+
+      <h2 style="margin-bottom:15px;">📰 إضافة خبر جديد</h2>
+
+      <!-- رسائل الصلاحيات -->
+      <p id="accessMsg" style="margin-bottom:12px;color:#aaa;"></p>
+
+      <!-- الفورم (مهم: id لازم يكون newsForm) -->
+      <form id="newsForm">
+
+        <!-- عنوان -->
+        <input
+          id="newsTitle"
+          type="text"
+          placeholder="عنوان الخبر"
+          required
+          style="margin-bottom:12px;"
+        />
+
+        <!-- وصف -->
+        <textarea
+          id="newsDesc"
+          placeholder="وصف الخبر"
+          required
+          style="margin-bottom:12px;min-height:120px;"
+        ></textarea>
+
+        <!-- صورة رئيسية -->
+      <!-- add-news.html داخل الفورم -->
+<label style="text-align:right;color:#aaa;font-size:13px;">صورة الخبر الرئيسية</label>
+<input id="newsCoverFile" type="file" accept="image/*" />
+
+<label style="text-align:right;color:#aaa;font-size:13px;">صور إضافية (تقدر تختار أكثر من صورة)</label>
+<input id="newsExtraFiles" type="file" accept="image/*" multiple />
+
+<select id="newsCategory">
+  <option value="Royal">Royal</option>
+  <option value="COD">Call of Duty</option>
+  <option value="FIFA">FIFA</option>
+  <option value="Fortnite">Fortnite</option>
+  <option value="PUBG">PUBG</option>
+  <option value="General">General</option>
+</select>
+
+<button id="saveNewsBtn" class="btn btn-primary" type="submit">حفظ الخبر</button>
+<p id="newsMsg" style="text-align:center;color:#aaa;margin-top:10px;"></p>
+
+<script type="module" src="js/add-news.js"></script> 
+
+</body>
+</html>

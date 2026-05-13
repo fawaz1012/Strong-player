@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الخبر | Strong player</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <span>📰</span>
+      <h2>Strong player</h2>
+      <span id="userLabel">Guest</span>
+    </div>
+
+    <nav class="nav-links">
+      <a href="index.html" class="active">الرئيسية</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a id="authBtn" href="auth.html" class="btn btn-outline">تسجيل / دخول</a>
+      <button id="logoutBtn" type="button" class="btn btn-outline" style="display:none;">تسجيل خروج</button>
+    </div>
+  </header>
+
+  <!-- Page -->
+  <main class="tg-article-page">
+        <!-- زر الرجوع للأخبار -->
+<a class="tg-back" href="index.html">⬅️ الرجوع للأخبار</a>
+
+    <!-- Center Content -->
+    <section class="tg-article">
+
+      <!-- Header info -->
+      <div class="tg-article-head glass-card">
+        <div class="tg-article-meta">
+          <span id="newsCategory" class="tg-pill">News</span>
+          <span id="newsDate" class="tg-meta">📅</span>
+        </div>
+
+        <h1 id="newsTitle" class="tg-article-title">عنوان الخبر</h1>
+      </div>
+
+      <!-- Cover -->
+      <div class="tg-cover glass-card">
+        <img id="newsCover" alt="صورة الخبر" />
+      </div>
+
+      <!-- Body -->
+      <article class="tg-body glass-card">
+        <h2 class="tg-body-title">📝 وصف الخبر</h2>
+
+        <!-- هذا مكان النص الطويل (خله ينعبي من news.js) -->
+        <div id="newsDesc" class="tg-body-text"></div>
+
+        <!-- صور إضافية -->
+        <div class="tg-gallery">
+          <div class="tg-gallery-head">
+            <h3 class="tg-body-title" style="margin:0;">🖼️ صور إضافية</h3>
+          </div>
+
+          <div id="newsExtraGallery" class="tg-gallery-grid"></div>
+        </div>
+      </article>
+
+      <p id="newsErr" class="tg-error"></p>
+    </section>
+
+  </main>
+
+  <script type="module" src="js/news.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>موضوع | Royal Gaming</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="logo">
+      <span>🎮</span>
+      <h2>Strong player</h2>
+      <span id="userLabel">Guest</span>
+    </div>
+
+    <nav class="nav-links">
+      <a href="index.html" class="active">الرئيسية</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a id="authBtn" href="auth.html" class="btn-outline">تسجيل / دخول</a>
+      <button id="logoutBtn" type="button" class="btn-outline" style="display:none;">تسجيل خروج</button>
+    </div>
+  </header>
+
+  <main class="container" style="max-width:900px;margin:40px auto;padding:0 16px;">
+    <!-- Post -->
+    <div class="card" style="background:rgba(255,255,255,0.03);padding:22px;border-radius:16px;border:1px solid rgba(255,255,255,0.06);">
+      <h1 id="postTitleView" style="margin:0 0 8px;"></h1>
+
+      <div id="postMetaView" style="color:#aaa;margin-bottom:10px;"></div>
+
+      <!-- ✅ Lock controls/status (admin only button) -->
+      <div style="margin:10px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <span id="lockState" style="color:#aaa;"></span>
+        <button id="lockBtn" class="btn btn-outline" type="button" style="display:none;">
+          🔒 قفل التعليقات
+        </button>
+      </div>
+
+      <div id="postContentView" style="line-height:1.9;color:#ddd;"></div>
+      <p id="postErr" style="margin-top:18px;color:#ffb4b4;"></p>
+    </div>
+
+    <!-- Comments -->
+    <div class="card" style="margin-top:18px;background:rgba(255,255,255,0.03);padding:22px;border-radius:16px;border:1px solid rgba(255,255,255,0.06);">
+      <h2 style="margin:0 0 12px;">💬 التعليقات</h2>
+
+      <div id="commentsList" style="display:flex;flex-direction:column;gap:10px;"></div>
+
+      <!-- Reply hint box (dynamic) -->
+      <!-- سيتم إنشاؤه تلقائياً من post.js عند الرد -->
+      <!-- <div id="replyBox"></div> -->
+
+      <div style="margin-top:14px;">
+        <textarea id="commentText" placeholder="اكتب تعليقك..." style="width:100%;min-height:90px;"></textarea>
+        <div style="display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap;">
+          <button id="sendComment" class="btn btn-primary" type="button">إرسال</button>
+          <span id="commentMsg" style="color:#aaa;"></span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- IMPORTANT: module -->
+  <script type="module" src="js/post.js"></script>
+</body>
+</html>

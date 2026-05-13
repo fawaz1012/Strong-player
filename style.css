@@ -1,0 +1,2022 @@
+@import url("https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap");
+
+/* ================================
+   Base + Variables
+================================ */
+:root {
+  --bg: #0a0a0f;
+  --card: rgba(255, 255, 255, 0.04);
+  --border: rgba(255, 255, 255, 0.08);
+
+  --text: #ffffff;
+  --muted: #bdbdbd;
+
+  --primary: #a855f7;
+  --secondary: #3b82f6;
+
+  --radius: 18px;
+  --radius-sm: 12px;
+
+  --transition: 0.3s;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Tajawal", sans-serif;
+}
+
+html, body { height: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ✅ مهم: لا تخلي أي عنصر يطلع برا الشاشة */
+img { max-width: 100%; display: block; }
+
+/* ================================
+   Navbar
+================================ */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 40px;
+  background: rgba(10, 10, 15, 0.95);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(12px);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo h2 { color: var(--primary); }
+
+#userLabel {
+  margin-inline-start: 10px;
+  color: rgba(255,255,255,0.75);
+  font-size: 14px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #cfcfcf;
+  font-weight: bold;
+  transition: var(--transition);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--primary);
+}
+
+.nav-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* ================================
+   Buttons
+================================ */
+.btn {
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  border: none;
+  font-weight: bold;
+  transition: var(--transition);
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  color: white;
+}
+
+.btn-primary:hover { transform: scale(1.05); }
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.btn-outline:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.btn-discord {
+  background: #5865f2;
+  color: white;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-discord:hover { transform: scale(1.05); }
+
+.btn-danger {
+  background: rgba(255, 60, 60, 0.2);
+  border: 1px solid rgba(255, 60, 60, 0.4);
+  padding: 12px;
+  border-radius: 14px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-danger:hover { background: rgba(255, 60, 60, 0.4); }
+
+/* ================================
+   Hero
+================================ */
+.hero {
+  padding: 70px 40px;
+  text-align: center;
+  background: radial-gradient(circle at top, rgba(168, 85, 247, 0.2), transparent);
+}
+
+.hero h1 {
+  font-size: 45px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+/* ================================
+   Section Title
+================================ */
+.section-title {
+  text-align: center;
+  margin: 50px 0 25px;
+  font-size: 28px;
+  color: var(--primary);
+  font-weight: 800;
+}
+
+/* ================================
+   Search
+================================ */
+.search-section {
+  padding: 30px 40px;
+  text-align: center;
+}
+
+.search-input {
+  width: 100%;
+  max-width: 650px;
+  margin: auto;
+  display: block;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.35);
+  color: white;
+  outline: none;
+  font-size: 16px;
+}
+
+.search-input:focus { border-color: var(--primary); }
+
+/* ================================
+   Categories
+================================ */
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 0 40px;
+}
+
+.category-card {
+  background: var(--card);
+  padding: 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.category-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(168, 85, 247, 0.7);
+}
+
+.category-card h3 { margin-bottom: 10px; }
+
+.category-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ================================
+   Posts (✅ خليتها زي ما تبغاه لكن بدون ما تكسر الموقع)
+================================ */
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: 0 40px 40px;
+}
+
+.filter-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  padding: 0 40px;
+}
+
+#currentCategory {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.post-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  backdrop-filter: blur(10px);
+  padding: 16px;
+  cursor: pointer;
+  transition: transform .15s ease, border-color .15s ease;
+}
+
+.post-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(185,140,255,0.35);
+}
+
+.post-card h3 {
+  margin: 0 0 10px;
+  color: #fff;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.post-card p {
+  margin: 0 0 12px;
+  color: #cfcfcf;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.post-meta {
+  color: #a7a7a7;
+  font-size: 13px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ================================
+   News Slider (Slides)
+================================ */
+.news-section {
+  margin-top: 60px;
+  text-align: center;
+  padding: 0 18px;
+}
+
+.slider-wrapper {
+  width: 100%;
+  max-width: 900px;
+  margin: auto;
+  position: relative;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.4);
+}
+
+.slides { width: 100%; }
+
+.slide {
+  width: 100%;
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  align-items: center;
+  padding: 22px;
+}
+
+.slide img {
+  width: 320px;
+  height: 180px;
+  border-radius: 15px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.slide-content {
+  text-align: right;
+  flex: 1;
+}
+
+.slide-content h3 {
+  font-size: 22px;
+  margin-bottom: 8px;
+  color: white;
+}
+
+.slide-content p {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 10px;
+}
+
+.slide-content small { color: rgba(255, 255, 255, 0.5); }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(184, 77, 255, 0.2);
+  border: 1px solid rgba(184, 77, 255, 0.4);
+  color: #b84dff;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(184, 77, 255, 0.2);
+  border: 1px solid rgba(184, 77, 255, 0.4);
+  color: white;
+  font-size: 24px;
+  padding: 8px 14px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.slider-btn:hover { background: rgba(184, 77, 255, 0.5); }
+
+.slider-btn.prev { left: 15px; }
+.slider-btn.next { right: 15px; }
+
+.empty-news {
+  padding: 40px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  max-width: 700px;
+  margin: auto;
+}
+
+/* ================================
+   About + Footer
+================================ */
+.about {
+  padding: 50px 40px;
+  text-align: center;
+}
+
+.about h2 {
+  margin-bottom: 15px;
+  color: var(--primary);
+}
+
+.about p {
+  max-width: 800px;
+  margin: auto;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.footer {
+  text-align: center;
+  padding: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #888;
+}
+
+/* ================================
+   Modal
+================================ */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.modal-content {
+  background: #11111b;
+  padding: 25px;
+  width: 90%;
+  max-width: 450px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.modal-content h2 {
+  margin-bottom: 15px;
+  color: var(--primary);
+}
+
+.modal-content input,
+.modal-content textarea,
+.modal-content select,
+textarea,
+input,
+select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+  outline: none;
+}
+
+.modal-content textarea { height: 120px; resize: none; }
+
+.modal-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+/* ================================
+   Responsive
+================================ */
+@media (max-width: 900px) {
+  .navbar {
+    padding: 16px 18px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .hero { padding: 55px 18px; }
+  .hero h1 { font-size: 34px; }
+
+  .categories-grid,
+  .posts-grid,
+  .filter-bar {
+    padding: 0 18px 40px;
+  }
+
+  .posts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .slide { flex-direction: column; text-align: center; }
+  .slide-content { text-align: center; }
+  .slide img { width: 100%; max-width: 520px; height: 220px; }
+}
+
+@media (max-width: 600px) {
+  .posts-grid { grid-template-columns: 1fr; }
+}
+
+/* ================================
+   TrueGaming-like News Grid
+================================ */
+.news-tg-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 14px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.news-tg-side {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 14px;
+}
+
+.news-tg-card {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  border-radius: 18px;
+  min-height: 220px;
+}
+
+.news-tg-card.main { min-height: 460px; }
+.news-tg-card.small { min-height: 223px; }
+
+.news-tg-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: contrast(1.05);
+  transform: scale(1.02);
+  transition: transform .25s ease;
+}
+
+.news-tg-card:hover img { transform: scale(1.06); }
+
+.news-tg-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  background: linear-gradient(to top, rgba(0,0,0,0.75), rgba(0,0,0,0.0) 60%);
+}
+
+.news-tg-tag {
+  align-self: flex-start;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.10);
+  border: 1px solid rgba(255,255,255,0.18);
+  color: #fff;
+  font-size: 12px;
+}
+
+.news-tg-overlay h3 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.4;
+  color: #fff;
+}
+
+.news-tg-card.small .news-tg-overlay h3 { font-size: 16px; }
+
+.news-tg-overlay p {
+  margin: 0;
+  color: rgba(255,255,255,0.75);
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 95%;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+
+
+/* Responsive */
+@media (max-width: 900px) {
+  .news-tg-grid { grid-template-columns: 1fr; }
+  .news-tg-card.main { min-height: 320px; }
+}
+
+/* ================================
+   News Page Gallery
+================================ */
+.news-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.news-gallery-item {
+  display: block;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.news-gallery-item img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .news-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .news-gallery { grid-template-columns: 1fr; }
+  .news-gallery-item img { height: 200px; }
+}
+/* ================================
+   News Details Page (TrueGaming style)
+================================ */
+.news-hero { overflow: hidden; border-radius: 18px; }
+.news-hero-media {
+  position: relative;
+  width: 100%;
+  height: 420px;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.news-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: contrast(1.05) saturate(1.1);
+}
+.news-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.15), rgba(0,0,0,0.85));
+}
+.news-hero-text {
+  position: absolute;
+  right: 22px;
+  left: 22px;
+  bottom: 18px;
+  color: #fff;
+}
+.news-title {
+  margin: 10px 0 8px;
+  font-size: 34px;
+  line-height: 1.35;
+}
+.news-meta { color: rgba(255,255,255,0.8); font-size: 14px; }
+
+.news-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  background: rgba(185,140,255,0.18);
+  border: 1px solid rgba(185,140,255,0.28);
+  color: #e8d7ff;
+}
+
+.news-body {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 14px;
+}
+.news-content { padding: 18px; }
+.news-desc { color: #ddd; line-height: 2; margin-top: 10px; white-space: pre-wrap; }
+.news-side { padding: 18px; height: fit-content; }
+.news-side-row { display:flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.news-side-row:last-child { border-bottom: 0; }
+.news-subtitle { margin: 0; color: #b98cff; font-size: 18px; font-weight: 800; }
+
+.news-gallery { margin-top: 14px; padding: 18px; }
+
+@media (max-width: 900px){
+  .gallery-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px){
+  .gallery-grid{ grid-template-columns: 1fr; }
+  .gallery-item img{ height:220px; }
+}
+/* ================================
+   TrueGaming-like News Slider
+================================ */
+.tg-news { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+/* صور إضافية أكبر ومرتبة */
+.gallery-grid {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.gallery-item {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(0,0,0,0.25);
+  cursor: pointer;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 280;     /* 🔥 كبرناها */
+  object-fit: cover;
+  display: block;
+  transition: transform .3s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.05);
+}
+.tg-news-wrap{
+  display:grid;
+  grid-template-columns: 1fr 2.1fr; /* يسار صغير + يمين كبير */
+  gap: 12px;
+  align-items: stretch;
+}
+
+.tg-left{
+  display:grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 12px;
+}
+
+.tg-card{
+  position: relative;
+  border-radius: 18px;
+  overflow:hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.03);
+  box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+  cursor:pointer;
+  min-height: 210px;
+}
+
+.tg-card.big{ min-height: 432px; }
+
+.tg-card img{
+  width:100%;
+  height:100%;
+  object-fit: cover;
+  display:block;
+  filter: contrast(1.05) saturate(1.08);
+}
+
+.tg-overlay{
+  position:absolute;
+  inset:0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.15), rgba(0,0,0,0.9));
+}
+
+.tg-badge{
+  position:absolute;
+  right:14px;
+  top:14px;
+  padding:6px 12px;
+  border-radius:999px;
+  font-size:12px;
+  background: rgba(255,80,80,0.90);
+  color:#fff;
+  font-weight:800;
+}
+
+.tg-text{
+  position:absolute;
+  right:16px;
+  left:16px;
+  bottom:14px;
+  color:#fff;
+}
+
+.tg-title{
+  margin:0;
+  font-size: 22px;
+  line-height: 1.35;
+  font-weight: 900;
+  text-shadow: 0 8px 20px rgba(0,0,0,0.55);
+}
+
+.tg-title.big{ font-size: 34px; }
+
+.tg-desc{
+  margin: 8px 0 0;
+  color: rgba(255,255,255,0.82);
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 92%;
+}
+
+.tg-date{
+  margin-top: 8px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.65);
+}
+
+.tg-thumbs{
+  display:flex;
+  gap:10px;
+  margin-top: 12px;
+  overflow:auto;
+  padding-bottom: 6px;
+}
+
+.tg-thumb{
+  flex: 0 0 210px;
+  display:flex;
+  gap:10px;
+  align-items:center;
+  padding:10px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.03);
+  cursor:pointer;
+}
+
+.tg-thumb img{
+  width:64px;
+  height:44px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.tg-thumb h4{
+  margin:0;
+  font-size: 13px;
+  color:#fff;
+  line-height: 1.4;
+}
+
+.tg-thumb p{
+  margin:4px 0 0;
+  font-size: 11px;
+  color: rgba(255,255,255,0.65);
+}
+
+@media (max-width: 900px){
+  .tg-news-wrap{ grid-template-columns: 1fr; }
+  .tg-left{ grid-template-rows: auto; }
+  .tg-card.big{ min-height: 320px; }
+  .tg-title.big{ font-size: 26px; }
+}
+.t-table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:760px;
+}
+.t-table th, .t-table td{
+  padding:10px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  text-align:center;
+  color:#eee;
+  font-size:14px;
+}
+.t-table thead th{
+  color:#b98cff;
+  font-weight:900;
+  background:rgba(185,140,255,.06);
+}
+
+/* ================================
+   AUTH (Login / Signup) - داخل style.css
+================================ */
+
+/* خلفية الصفحة */
+.auth-body{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  background:
+    radial-gradient(1200px 500px at 50% 0%, rgba(168, 85, 247, .22), transparent 60%),
+    radial-gradient(900px 420px at 0% 50%, rgba(59, 130, 246, .14), transparent 60%),
+    var(--bg);
+}
+
+/* بار علوي بسيط */
+.auth-topbar{
+  max-width:1100px;
+  width:100%;
+  margin:0 auto;
+  padding:18px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.auth-topbar .brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.auth-topbar .brand-badge{
+  width:44px;
+  height:44px;
+  display:grid;
+  place-items:center;
+  border-radius:14px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.08);
+}
+
+.auth-topbar .brand-title{
+  font-weight:900;
+  font-size:18px;
+  color:var(--text);
+}
+
+.auth-topbar .brand-sub{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:2px;
+}
+
+/* تغليف المحتوى */
+.auth-wrap{
+  flex:1;
+  width:100%;
+  max-width:1100px;
+  margin:0 auto;
+  padding:20px 22px 40px;
+  display:grid;
+  grid-template-columns: 420px 1fr;
+  gap:18px;
+  align-items:start;
+}
+
+/* نفس فكرة الكروت الزجاجية */
+.glass-card{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  backdrop-filter: blur(12px);
+}
+
+.auth-card{
+  padding:16px;
+  border-radius: var(--radius);
+}
+
+/* تبويبات */
+.auth-tabs{
+  display:flex;
+  gap:10px;
+  margin-bottom:14px;
+}
+
+.auth-tabs .tab{
+  flex:1;
+  padding:10px 12px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.08);
+  background:rgba(255,255,255,.04);
+  color:#fff;
+  cursor:pointer;
+  font-weight:900;
+  transition: var(--transition);
+}
+
+.auth-tabs .tab:hover{
+  border-color: rgba(168,85,247,.55);
+}
+
+.auth-tabs .tab.active{
+  background: rgba(168,85,247,.16);
+  border-color: rgba(168,85,247,.45);
+}
+
+/* رسائل */
+.auth-note{
+  min-height:22px;
+  margin:6px 0 10px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* الفورم */
+.auth-form{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.auth-form.hidden{ display:none; }
+
+.auth-form .label{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:2px;
+}
+
+/* inputs نفس ثيمك */
+.auth-form input{
+  width:100%;
+  padding:12px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--text);
+  outline:none;
+  transition: var(--transition);
+}
+
+.auth-form input:focus{
+  border-color: rgba(168, 85, 247, 0.7);
+}
+
+/* زر ممتد */
+.auth-form .full,
+.auth-footer .full{
+  width:100%;
+}
+
+/* تلميح */
+.auth-form .hint{
+  font-size:12px;
+  color:#9c9c9c;
+  margin:6px 0 0;
+  line-height:1.8;
+}
+
+/* فوتر داخل الكرت */
+.auth-footer{
+  margin-top:12px;
+}
+
+/* الكرت الجانبي */
+.auth-side .side-card{
+  padding:18px;
+  border-radius: var(--radius);
+}
+
+.auth-side .side-card h2{
+  margin:0 0 10px;
+  color:var(--primary);
+}
+
+.auth-side .side-card ul{
+  margin:0;
+  padding:0 18px 0 0;
+  color:#cfcfcf;
+  line-height:2;
+}
+
+/* استجابة للجوال */
+@media (max-width: 920px){
+  .auth-wrap{ grid-template-columns: 1fr; }
+  .auth-side{ order:2; }
+}
+select {
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+select option, select optgroup {
+  background: #0f0f17;
+  color: #fff;
+}
+
+/* زر حذف فوق خبر */
+.tg-del{
+  position:absolute;
+  left:14px;
+  top:14px;
+  z-index:5;
+  border:0;
+  padding:8px 10px;
+  border-radius:999px;
+  cursor:pointer;
+  background: rgba(255,60,60,.22);
+  border: 1px solid rgba(255,60,60,.35);
+  color:#fff;
+}
+
+/* زر حذف فوق كرت موضوع/بطولة */
+.post-del{
+  position:absolute;
+  left:12px;
+  top:12px;
+  border:0;
+  padding:8px 10px;
+  border-radius:999px;
+  cursor:pointer;
+  background: rgba(255,60,60,.22);
+  border: 1px solid rgba(255,60,60,.35);
+  color:#fff;
+}
+.post-card{ position:relative; }
+
+/* ================================
+   TrueGaming Article Layout (news.html)
+================================ */
+.tg-article-page{
+  max-width: 1280px;
+  margin: 26px auto;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: 320px 1fr; /* يسار + وسط */
+  gap: 18px;
+  align-items: start;
+}
+
+/* Center */
+.tg-article{
+  min-width: 0;
+}
+
+/* Sidebar */
+.tg-side{
+  position: sticky;
+  top: 90px;
+  align-self: start;
+}
+
+.tg-side-card{
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 18px;
+  padding: 14px;
+}
+
+.tg-side-title{
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding: 10px;
+  border-radius: 14px;
+  background: rgba(168,85,247,0.12);
+  border: 1px solid rgba(168,85,247,0.22);
+}
+
+.tg-related-list{
+  display:flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tg-related-item{
+  display:flex;
+  gap: 10px;
+  text-decoration: none;
+  background: rgba(0,0,0,0.22);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  overflow:hidden;
+  transition: .2s ease;
+}
+.tg-related-item:hover{
+  transform: translateY(-2px);
+  border-color: rgba(185,140,255,0.35);
+}
+
+.tg-related-item img{
+  width: 110px;
+  height: 74px;
+  object-fit: cover;
+  flex: 0 0 auto;
+}
+
+.tg-related-text{
+  padding: 10px 10px 10px 0;
+  display:flex;
+  flex-direction: column;
+  justify-content:center;
+  min-width: 0;
+}
+
+.tg-related-name{
+  color:#fff;
+  font-weight: 900;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow:hidden;
+  text-overflow: ellipsis;
+}
+.tg-related-sub{
+  margin-top: 4px;
+  color: rgba(255,255,255,0.65);
+  font-size: 12px;
+}
+
+/* Head */
+.tg-article-head{
+  padding: 16px;
+  border-radius: 18px;
+  margin-bottom: 12px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.tg-article-meta{
+  display:flex;
+  justify-content: space-between;
+  align-items:center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.tg-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(185,140,255,0.18);
+  border: 1px solid rgba(185,140,255,0.28);
+  color: #e8d7ff;
+  font-weight: 800;
+  font-size: 13px;
+}
+.tg-meta{
+  color: rgba(255,255,255,0.7);
+  font-size: 13px;
+}
+
+.tg-article-title{
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.5;
+  font-weight: 900;
+  color: #fff;
+}
+
+/* Cover */
+.tg-cover{
+  border-radius: 18px;
+  overflow:hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.03);
+  margin-bottom: 12px;
+}
+.tg-cover img{
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  display:block;
+}
+
+/* Body */
+.tg-body{
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.tg-body-title{
+  margin: 0 0 10px;
+  color: #b98cff;
+  font-weight: 900;
+  font-size: 18px;
+}
+.tg-body-text{
+  color: #ddd;
+  line-height: 2;
+  font-size: 16px;
+  white-space: pre-wrap;
+}
+
+/* Gallery (تكبير الصور الإضافية) */
+.tg-gallery{
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.tg-gallery-grid{
+  margin-top: 12px;
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.tg-gallery-grid a{
+  display:block;
+  border-radius: 14px;
+  overflow:hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(0,0,0,0.25);
+}
+.tg-gallery-grid img{
+  width:100%;
+  
+  object-fit: cover;
+  display:block;
+  transition: transform .2s ease;
+}
+.tg-gallery-grid a:hover img{
+  transform: scale(1.03);
+}
+
+.tg-error{
+  margin-top: 14px;
+  color: #ffb4b4;
+}
+
+/* Responsive */
+@media (max-width: 980px){
+  .tg-article-page{
+    grid-template-columns: 1fr;
+  }
+  .tg-side{
+    position: static;
+    order: 2;
+  }
+  .tg-cover img{
+    height: 320px;
+  }
+  .tg-gallery-grid{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px){
+  .tg-gallery-grid{
+    grid-template-columns: 1fr;
+  }
+  .tg-gallery-grid img{
+    height: 240px;
+  }
+}
+
+/* (اختياري) زر حذف صغير فوق الخبر/الموضوع اذا كنت تستخدمه */
+.tg-del, .post-del{
+  position:absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  border: 0;
+  cursor: pointer;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(255,60,60,0.18);
+  border: 1px solid rgba(255,60,60,0.35);
+  color: #fff;
+  font-weight: 900;
+}
+
+
+/* ================================
+   TRUEGAMING ARTICLE PAGE (news.html)
+   - Clean + No duplicates
+================================ */
+
+/* صفحة الخبر (Layout: Sidebar + Article) */
+.tg-article-page{
+  max-width: 1280px;
+  margin: 26px auto;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: 320px 1fr; /* sidebar + content */
+  gap: 18px;
+  align-items: start;
+}
+
+.tg-article{ min-width: 0; }
+
+/* Sidebar */
+.tg-side{
+  position: sticky;
+  top: 90px;
+  align-self: start;
+}
+
+.tg-side-card{
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.25);
+  backdrop-filter: blur(12px);
+}
+
+.tg-side-title{
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding: 10px;
+  border-radius: 14px;
+  background: rgba(168,85,247,0.12);
+  border: 1px solid rgba(168,85,247,0.22);
+}
+
+.tg-related-list{
+  display:flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tg-related-item{
+  display:flex;
+  gap: 10px;
+  text-decoration: none;
+  background: rgba(0,0,0,0.22);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  overflow:hidden;
+  transition: .2s ease;
+}
+.tg-related-item:hover{
+  transform: translateY(-2px);
+  border-color: rgba(185,140,255,0.35);
+}
+
+.tg-related-item img{
+  width: 110px;
+  height: 74px;
+  object-fit: cover;
+  flex: 0 0 auto;
+}
+
+.tg-related-text{
+  padding: 10px 10px 10px 0;
+  display:flex;
+  flex-direction: column;
+  justify-content:center;
+  min-width: 0;
+}
+
+.tg-related-name{
+  color:#fff;
+  font-weight: 900;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow:hidden;
+  text-overflow: ellipsis;
+}
+.tg-related-sub{
+  margin-top: 4px;
+  color: rgba(255,255,255,0.65);
+  font-size: 12px;
+}
+
+/* Head */
+.tg-article-head{
+  padding: 16px;
+  border-radius: 18px;
+  margin-bottom: 12px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 10px 26px rgba(0,0,0,0.20);
+  backdrop-filter: blur(12px);
+}
+
+.tg-article-meta{
+  display:flex;
+  justify-content: space-between;
+  align-items:center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.tg-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(185,140,255,0.18);
+  border: 1px solid rgba(185,140,255,0.28);
+  color: #e8d7ff;
+  font-weight: 900;
+  font-size: 13px;
+}
+
+.tg-meta{
+  color: rgba(255,255,255,0.7);
+  font-size: 13px;
+}
+
+.tg-article-title{
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.5;
+  font-weight: 900;
+  color: #fff;
+}
+
+/* Cover */
+.tg-cover{
+  border-radius: 18px;
+  overflow:hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.03);
+  box-shadow: 0 10px 26px rgba(0,0,0,0.25);
+  margin-bottom: 12px;
+}
+
+.tg-cover img{
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  display:block;
+}
+
+/* Body */
+.tg-body{
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 10px 26px rgba(0,0,0,0.20);
+  backdrop-filter: blur(12px);
+}
+
+.tg-body-title{
+  margin: 0 0 10px;
+  color: #b98cff;
+  font-weight: 900;
+  font-size: 18px;
+}
+
+.tg-body-text{
+  color: #ddd;
+  line-height: 2;
+  font-size: 16px;
+  white-space: pre-wrap;
+}
+
+/* ================================
+   GALLERY (صور إضافية أكبر)
+   - No duplicates
+================================ */
+.tg-gallery{
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ✅ أكبر: 2 أعمدة على الشاشات الكبيرة بدال 3 (يعطي مساحة أكبر للصورة) */
+.tg-gallery-grid{
+  margin-top: 12px;
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* كرت الصورة */
+.tg-gallery-grid a{
+  display:block;
+  border-radius: 16px;
+  overflow:hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(0,0,0,0.25);
+}
+
+/* ✅ صور أكبر وبدون تصغير غريب */
+.tg-gallery-grid img{
+  width: 100%;
+  height: 340px;         /* 👈 كبرناها */
+  object-fit: cover;     /* شكل احترافي */
+  display:block;
+  transition: transform .25s ease;
+}
+
+.tg-gallery-grid a:hover img{
+  transform: scale(1.03);
+}
+
+/* Error */
+.tg-error{
+  margin-top: 14px;
+  color: #ffb4b4;
+}
+
+/* ================================
+   Responsive
+================================ */
+@media (max-width: 980px){
+  .tg-article-page{ grid-template-columns: 1fr; }
+  .tg-side{ position: static; order: 2; }
+  .tg-cover img{ height: 320px; }
+  .tg-gallery-grid{ grid-template-columns: 1fr; }
+  .tg-gallery-grid img{ height: 320px; }
+}
+
+@media (max-width: 520px){
+  .tg-gallery-grid img{ height: 260px; }
+}
+
+/* ================================
+   FIX: Select options (عشان ما تكون بيضاء)
+================================ */
+select{
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+select option, select optgroup{
+  background: #0f0f17;
+  color: #fff;
+}
+
+/* ================================
+   TRUEGAMING GALLERY + LIGHTBOX
+================================ */
+
+/* الصور الإضافية (كبيرة مثل ترو قيمنق) */
+#newsExtraGallery.gallery-grid,
+.tg-gallery-grid{
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+
+#newsExtraGallery .gallery-item,
+.tg-gallery-grid a{
+  display:block;
+  border-radius:16px;
+  overflow:hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(0,0,0,0.25);
+  cursor: zoom-in;
+}
+
+#newsExtraGallery .gallery-item img,
+.tg-gallery-grid img{
+  width:100%;
+  height: 380px;        /* 🔥 كبير */
+  object-fit: cover;
+  display:block;
+  transition: transform .25s ease;
+}
+
+#newsExtraGallery .gallery-item:hover img,
+.tg-gallery-grid a:hover img{
+  transform: scale(1.03);
+}
+
+/* موبايل */
+@media (max-width: 980px){
+  #newsExtraGallery.gallery-grid,
+  .tg-gallery-grid{
+    grid-template-columns: 1fr;
+  }
+  #newsExtraGallery .gallery-item img,
+  .tg-gallery-grid img{
+    height: 320px;
+  }
+}
+@media (max-width: 520px){
+  #newsExtraGallery .gallery-item img,
+  .tg-gallery-grid img{
+    height: 260px;
+  }
+}
+
+/* ================================
+   Lightbox Fullscreen (Pro)
+================================ */
+.lb{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.88);
+  backdrop-filter: blur(8px);
+  display:none;
+  z-index: 99999;
+}
+
+.lb.open{ display:block; }
+
+.lb-inner{
+  position:absolute;
+  inset: 0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding: 70px 18px 22px;
+}
+
+/* الصورة داخل اللايت بوكس */
+.lb-img{
+  max-width: min(1200px, 96vw);
+  max-height: min(82vh, 900px);
+  width:auto;
+  height:auto;
+  object-fit: contain;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.55);
+  cursor: grab;
+  user-select: none;
+  -webkit-user-drag: none;
+  transform: translate3d(0,0,0) scale(1);
+  transition: transform .12s ease;
+}
+
+/* شريط علوي */
+.lb-top{
+  position:absolute;
+  top: 14px;
+  right: 14px;
+  left: 14px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.lb-chip{
+  pointer-events:none;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 12px;
+  border-radius:999px;
+  background: rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.10);
+  color:#fff;
+  font-size:13px;
+}
+
+.lb-actions{
+  pointer-events: auto;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+/* أزرار */
+.lb-btn{
+  border:0;
+  cursor:pointer;
+  padding:10px 12px;
+  border-radius:12px;
+  color:#fff;
+  font-weight:900;
+  background: rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.10);
+  transition: .2s ease;
+}
+.lb-btn:hover{
+  transform: translateY(-1px);
+  border-color: rgba(185,140,255,.35);
+}
+
+/* أسهم يمين/يسار */
+.lb-nav{
+  position:absolute;
+  top:50%;
+  transform: translateY(-50%);
+  width:48px;
+  height:48px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  color:#fff;
+  font-size:22px;
+  cursor:pointer;
+  transition: .2s ease;
+}
+.lb-nav:hover{ background: rgba(185,140,255,.22); }
+.lb-prev{ left: 16px; }
+.lb-next{ right: 16px; }
+
+/* تلميح أسفل */
+.lb-hint{
+  position:absolute;
+  bottom: 14px;
+  left: 14px;
+  right: 14px;
+  text-align:center;
+  color: rgba(255,255,255,.65);
+  font-size: 12px;
+}
+.tg-back{
+  margin-top: 12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:12px 14px;
+  border-radius:14px;
+  text-decoration:none;
+  color:#fff;
+  font-weight:900;
+  background: rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.10);
+  transition:.2s ease;
+}
+.tg-back:hover{
+  transform: translateY(-2px);
+  border-color: rgba(185,140,255,.35);
+  background: rgba(185,140,255,.14);
+}
+/* ================================
+   FIX PACK (place at END of style.css)
+   - Fix bad heights
+   - Mobile layout for news page + sidebar
+================================ */
+
+/* ✅ Fix invalid height */
+.gallery-item img { height: 280px; }  /* كان 280 بدون px */
+
+/* ✅ News page layout (desktop) */
+.tg-article-page{
+  max-width: 1280px;
+  margin: 26px auto;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 18px;
+}
+
+/* ✅ Sidebar sticky only on desktop */
+@media (min-width: 981px){
+  .tg-side{ position: sticky; top: 90px; }
+}
+
+/* ✅ Mobile: single column + sidebar becomes horizontal scroll */
+@media (max-width: 980px){
+  .tg-article-page{
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .tg-side{
+    position: static;
+    order: 2;
+  }
+
+  /* خلي "آخر الأخبار" يصير سحب أفقي */
+  .tg-related-list{
+    display: grid !important;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(220px, 1fr);
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scroll-snap-type: x mandatory;
+  }
+  .tg-related-item{
+    scroll-snap-align: start;
+    min-width: 220px;
+  }
+  .tg-related-item img{
+    width: 100px;
+    height: 70px;
+    object-fit: cover;
+  }
+
+  /* cover */
+  .tg-cover img{
+    height: 320px;
+  }
+
+  /* gallery => 1 column */
+  .tg-gallery-grid,
+  #newsExtraGallery{
+    grid-template-columns: 1fr !important;
+  }
+  .tg-gallery-grid img,
+  #newsExtraGallery img{
+    height: 300px !important;
+  }
+}
+
+@media (max-width: 520px){
+  .tg-cover img{ height: 240px; }
+
+  .tg-gallery-grid img,
+  #newsExtraGallery img{
+    height: 240px !important;
+  }
+
+  .tg-related-item{ min-width: 200px; }
+}
+
+/* ✅ Prevent overflow on mobile */
+body{ overflow-x: hidden; }
+.tg-cover img,
+.tg-related-item img,
+.tg-gallery-grid img,
+#newsExtraGallery img{
+  max-width: 100%;
+  display: block;
+}
+/* =========================================
+   NEWS ARTICLE CLEAN (TrueGaming-like)
+   PUT THIS AT THE VERY END of style.css
+========================================= */
+
+/* منع صفحة صغيرة يمين */
+html, body{
+  width:100%;
+  overflow-x:hidden;
+}
+
+/* صفحة الخبر */
+.news-page{
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ✅ صورة الهيرو بعرض كامل */
+.news-hero{
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* صورة كبيرة */
+.news-hero img{
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  display: block;
+}
+
+/* موبايل */
+@media (max-width: 640px){
+  .news-hero img{ height: 320px; }
+}
+
+/* تغميق فوق الصورة */
+.news-hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(to bottom, rgba(0,0,0,.10), rgba(0,0,0,.80));
+}
+
+/* نص فوق الصورة */
+.news-hero-content{
+  position:absolute;
+  inset:0;
+  z-index:2;
+  display:flex;
+  align-items:flex-end;
+}
+
+.news-hero-inner{
+  width:100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 18px 16px 22px;
+}
+
+.news-title{
+  margin:0 0 12px;
+  font-weight: 900;
+  font-size: clamp(24px, 4vw, 44px);
+  line-height: 1.15;
+}
+
+/* ✅ السطور (بدون فواصل ولا خطوط) */
+.news-lines{
+  display:flex;
+  flex-direction:column;
+  gap: 10px;
+}
+
+.news-line{
+  background: rgba(0,0,0,.28);
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 14px;
+  padding: 10px 12px;
+  backdrop-filter: blur(8px);
+  color: rgba(255,255,255,.92);
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+/* محتوى الخبر */
+.news-article{
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 18px 16px 60px;
+}
+
+/* النص مثل TrueGaming */
+.news-body{
+  font-size: 20px;
+  line-height: 2.0;
+  color: #e9e9ea;
+}
+
+.news-body p{
+  margin: 0 0 16px;
+}
+
+/* صور داخل الخبر */
+.news-body img{
+  width:100%;
+  display:block;
+  margin: 18px 0;
+  border-radius: 16px;
+}

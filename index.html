@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منتدى الألعاب |strong-player</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <span>🎮</span>
+      <h2>Strong player</h2>
+      <span id="userLabel">Guest</span>
+    </div>
+
+    <nav class="nav-links">
+      <a href="#" class="active">الرئيسية</a>
+      <a href="#categories">الأقسام</a>
+      <a href="#news">الأخبار</a>
+      <a href="#posts">المواضيع</a>
+      <a href="#tournaments">البطولات</a>
+      <a href="#about">عن المنتدى</a>
+
+      <!-- يظهر/يختفي حسب صلاحية محرر الأخبار -->
+     <a id="addNewsLink" href="add-news.html" style="display:none;">إضافة خبر</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a id="authBtn" href="auth.html" class="btn btn-outline">تسجيل / دخول</a>
+      <button id="logoutBtn" type="button" class="btn btn-outline" style="display:none;">تسجيل خروج</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>أقوى منتدى ألعاب عربي 🔥</h1>
+      <p>تابع أخبار الألعاب، ناقش مع اللاعبين، شارك مواضيعك، وسجل في البطولات الرسمية.</p>
+
+      <div class="hero-buttons">
+        <button class="btn btn-primary" id="openCreatePost" type="button">➕ إضافة موضوع</button>
+        <a href="https://discord.gg/FXhTTrfDsA" target="_blank" class="btn btn-discord">💬 دسكورد</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search -->
+  <section class="search-section">
+    <h2 class="section-title">🔍 ابحث عن موضوع</h2>
+    <input id="searchInput" type="text" class="search-input" placeholder="اكتب اسم الموضوع أو اللعبة..." />
+  </section>
+
+  <!-- Categories -->
+  <section class="categories-section" id="categories">
+    <h2 class="section-title">📌 الأقسام</h2>
+    <div id="categoriesGrid" class="categories-grid"></div>
+  </section>
+
+  <!-- News -->
+  <section class="news-section" id="news">
+    <h2 class="section-title">📰 آخر الأخبار</h2>
+
+    <!-- Admin Tools (Admin only) -->
+    <section id="adminTools" style="display:none;max-width:900px;margin:14px auto 18px;padding:0 16px;">
+      <div class="glass-card" style="padding:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button id="deleteAllNewsBtn" class="btn-danger" type="button">🗑️ حذف كل الأخبار</button>
+        <button id="deleteAllPostsBtn" class="btn-danger" type="button">🗑️ حذف كل المواضيع</button>
+      </div>
+    </section>
+
+    <!-- Slider -->
+    <div id="newsSlider" class="tg-news"></div>
+  </section>
+
+  <!-- Topics -->
+  <section class="topics-section" id="posts">
+    <div style="display:flex;align-items:center;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <h2 id="postsTitle" class="section-title">🔥 أحدث المواضيع</h2>
+      <button id="showAllPosts" type="button" class="btn btn-outline">عرض الكل</button>
+    </div>
+
+    <p id="currentCategory" style="text-align:center;color:#aaa;margin-top:-10px;"></p>
+
+    <!-- ✅ مهم: posts-grid عشان CSS يضبط -->
+    <div id="postsGrid" class="posts-grid"></div>
+  </section>
+
+  <!-- Tournaments (Public) -->
+  <section class="topics-section" id="tournaments" style="margin-top:22px;">
+    <div style="display:flex;align-items:center;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <h2 class="section-title">🏆 البطولات</h2>
+
+      <!-- ✅ زر واحد فقط (Admin only) -->
+      <button id="openCreateTournament" type="button" class="btn btn-primary" style="display:none;">
+        ➕ إضافة بطولة
+      </button>
+    </div>
+
+    <p style="text-align:center;color:#aaa;margin-top:-10px;">
+      جدول الترتيب والنتائج (للمشاهدة للجميع)
+    </p>
+
+    <div id="tournamentsList" class="posts-grid" style="margin-top:14px;"></div>
+  </section>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <h2>عن المنتدى</h2>
+    <p>
+      Strong player هو مجتمع عربي يهتم بالألعاب، البطولات، الأخبار، والتفاعل بين اللاعبين.
+      هدفنا بناء أكبر مجتمع ألعاب عربي.
+    </p>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2026 Strong-player - جميع الحقوق محفوظة</p>
+  </footer>
+
+  <!-- Create Post Modal -->
+  <div class="modal" id="createPostModal">
+    <div class="modal-content">
+      <h2>➕ إضافة موضوع جديد</h2>
+
+      <input type="text" id="postTitle" placeholder="عنوان الموضوع" />
+      <textarea id="postContent" placeholder="محتوى الموضوع"></textarea>
+
+      <!-- ✅ لازم تكون Keys عشان سكربت الفلترة -->
+      <select id="postCategory">
+        <option value="COD">Call of Duty</option>
+        <option value="FIFA">FIFA</option>
+        <option value="Fortnite">Fortnite</option>
+        <option value="PUBG">PUBG</option>
+        <option value="General">General</option>
+      </select>
+
+      <div class="modal-buttons">
+        <button class="btn btn-primary" id="savePost" type="button">نشر</button>
+        <button class="btn btn-outline" id="closeCreatePost" type="button">إلغاء</button>
+      </div>
+
+      <p id="postMsg" style="text-align:center;color:#aaa;margin-top:10px;"></p>
+    </div>
+  </div>
+
+  <!-- Tournament Admin Modal -->
+  <div class="modal" id="tournamentModal" style="display:none;">
+    <div class="modal-content" style="max-width:900px;">
+      <h2>🏆 إدارة بطولة</h2>
+      <p id="tMsg" style="color:#aaa;margin:8px 0 14px;"></p>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+        <div>
+          <input id="tTitle" placeholder="اسم البطولة (مثال: RSL)" />
+          <select id="tGame">
+            <option value="RSL">RSL</option>
+            <option value="COD">Call of Duty</option>
+            <option value="FIFA">FIFA</option>
+            <option value="Fortnite">Fortnite</option>
+            <option value="PUBG">PUBG</option>
+          </select>
+
+          <hr style="border:0;border-top:1px solid rgba(255,255,255,.08);margin:12px 0;">
+
+          <h3 style="margin-bottom:8px;">➕ إضافة فريق</h3>
+          <div style="display:flex;gap:10px;">
+            <input id="teamName" placeholder="اسم الفريق" />
+            <button id="addTeamBtn" class="btn btn-primary" type="button">إضافة</button>
+            <button id="clearTeamsBtn" class="btn btn-outline" type="button">مسح</button>
+          </div>
+          <p id="teamsList" style="color:#aaa;margin-top:10px;">لا يوجد فرق.</p>
+
+          <hr style="border:0;border-top:1px solid rgba(255,255,255,.08);margin:12px 0;">
+
+          <h3 style="margin-bottom:8px;">➕ إضافة نتيجة مباراة</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <select id="homeTeam"></select>
+            <select id="awayTeam"></select>
+            <input id="homeScore" type="number" min="0" placeholder="نتيجة المضيف" />
+            <input id="awayScore" type="number" min="0" placeholder="نتيجة الضيف" />
+          </div>
+
+          <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
+            <button id="addMatchBtn" class="btn btn-primary" type="button">إضافة نتيجة</button>
+            <button id="clearMatchesBtn" class="btn btn-outline" type="button">مسح النتائج</button>
+            <button id="saveTournamentBtn" class="btn btn-primary" type="button">حفظ البطولة</button>
+            <button id="closeTournamentModal" class="btn btn-outline" type="button">إغلاق</button>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="margin-bottom:8px;">📊 جدول الترتيب (Preview)</h3>
+          <div style="overflow:auto;border:1px solid rgba(255,255,255,.08);border-radius:12px;">
+            <table id="standingsTable" style="width:100%;border-collapse:collapse;">
+              <thead>
+                <tr style="background:rgba(255,255,255,.04);">
+                  <th style="padding:10px;">#</th>
+                  <th style="padding:10px;text-align:right;">الفريق</th>
+                  <th style="padding:10px;">لعب</th>
+                  <th style="padding:10px;">ف</th>
+                  <th style="padding:10px;">ت</th>
+                  <th style="padding:10px;">خ</th>
+                  <th style="padding:10px;">له</th>
+                  <th style="padding:10px;">عليه</th>
+                  <th style="padding:10px;">+/-</th>
+                  <th style="padding:10px;">نقاط</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <h3 style="margin:16px 0 8px;">🧾 النتائج (Preview)</h3>
+          <div id="matchesList" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="js/script.js"></script>
+</body>
+</html>
